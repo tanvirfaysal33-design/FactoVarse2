@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fingrove — Clear, Practical Guidance on Money</title>
+<meta name="description" content="Fingrove is a modern financial education platform covering budgeting, saving, investing, banking, and Islamic finance — plus free calculators for everyday money decisions.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230B1E3D%22/><text x=%2250%22 y=%2266%22 font-size=%2255%22 fill=%22%232F5FF6%22 text-anchor=%22middle%22 font-family=%22monospace%22>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   Fingrove — Design System (single-file build)
+   Palette: navy / blue / blue-soft / ink / gray / line / paper / mint / gold
+   Type: Fraunces (display) + Inter (body) + IBM Plex Mono (data/numbers)
+   ========================================================================== */
+:root{
+  --navy:#0B1E3D; --navy-soft:#142A52; --blue:#2F5FF6; --blue-dark:#1E46D6; --blue-soft:#EAF0FF;
+  --ink:#16213E; --gray:#5B6478; --gray-light:#8891A5; --line:#E6E9F2; --paper:#FFFFFF; --paper-soft:#F6F8FB;
+  --mint:#0FA37F; --mint-soft:#E4F7F1; --gold:#A9791C; --gold-soft:#FBF3E1;
+  --font-display:'Fraunces',Georgia,serif; --font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; --font-mono:'IBM Plex Mono','SFMono-Regular',Menlo,monospace;
+  --shadow-sm:0 1px 2px rgba(11,30,61,.06),0 1px 1px rgba(11,30,61,.04);
+  --shadow-md:0 6px 20px rgba(11,30,61,.08),0 2px 6px rgba(11,30,61,.05);
+  --shadow-lg:0 20px 48px rgba(11,30,61,.14),0 6px 16px rgba(11,30,61,.08);
+  --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px; --maxw:1200px; --header-h:76px;
+}
+[data-theme="dark"]{
+  --navy:#EAF0FF; --ink:#EDF1FA; --gray:#A9B3C9; --gray-light:#7C88A3; --line:#23324F; --paper:#0B1220; --paper-soft:#101B30;
+  --blue-soft:#142A52; --mint-soft:#0F2A24; --gold-soft:#2A2313;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3); --shadow-md:0 6px 20px rgba(0,0,0,.35); --shadow-lg:0 20px 48px rgba(0,0,0,.45);
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ margin:0; font-family:var(--font-body); color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; transition:background .25s ease,color .25s ease; }
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; cursor:pointer; }
+ul{ list-style:none; margin:0; padding:0; }
+button{ font-family:inherit; cursor:pointer; }
+.container{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+h1,h2,h3,h4{ font-family:var(--font-display); color:var(--navy); line-height:1.15; margin:0 0 .5em; font-weight:600; }
+h1{ font-size:clamp(2.2rem,4vw,3.4rem); }
+h2{ font-size:clamp(1.6rem,2.6vw,2.2rem); }
+h3{ font-size:1.25rem; }
+p{ line-height:1.7; color:var(--gray); margin:0 0 1em; }
+.eyebrow{ font-family:var(--font-mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); font-weight:600; }
+.numeral{ font-family:var(--font-mono); font-variant-numeric:tabular-nums; }
+:focus-visible{ outline:2px solid var(--blue); outline-offset:3px; border-radius:4px; }
+@media (prefers-reduced-motion:reduce){ *{ animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 22px; border-radius:var(--r-pill); font-weight:600; font-size:.94rem; border:1px solid transparent; transition:transform .15s ease,box-shadow .15s ease,background .15s ease; white-space:nowrap; }
+.btn-primary{ background:var(--blue); color:#fff; box-shadow:var(--shadow-sm); }
+.btn-primary:hover{ background:var(--blue-dark); box-shadow:var(--shadow-md); transform:translateY(-1px); }
+.btn-outline{ background:transparent; border-color:var(--line); color:var(--navy); }
+.btn-outline:hover{ border-color:var(--blue); color:var(--blue); }
+.btn-ghost{ background:var(--blue-soft); color:var(--blue-dark); }
+.btn-ghost:hover{ background:var(--blue); color:#fff; }
+.btn-sm{ padding:8px 16px; font-size:.84rem; }
+.btn-block{ width:100%; }
+
+.site-header{ position:sticky; top:0; z-index:100; background:color-mix(in srgb,var(--paper) 88%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); height:var(--header-h); }
+.header-inner{ display:flex; align-items:center; gap:28px; height:100%; }
+.logo{ display:flex; align-items:center; gap:9px; font-family:var(--font-display); font-weight:700; font-size:1.35rem; color:var(--navy); flex-shrink:0; }
+.logo .mark{ width:34px; height:34px; border-radius:9px; background:linear-gradient(150deg,var(--blue),var(--navy)); display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--font-mono); font-weight:600; font-size:.95rem; }
+.nav-primary{ display:flex; align-items:center; gap:2px; flex:1; }
+.nav-primary > li{ position:relative; }
+.nav-primary > li > a, .nav-primary > li > button.nav-link{ display:flex; align-items:center; gap:5px; padding:10px 13px; border-radius:var(--r-sm); font-size:.92rem; font-weight:500; color:var(--ink); background:transparent; border:none; transition:background .15s ease,color .15s ease; }
+.nav-primary > li > a:hover, .nav-primary > li > button.nav-link:hover{ background:var(--blue-soft); color:var(--blue-dark); }
+.nav-primary .caret{ width:9px; height:9px; border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor; transform:rotate(45deg); margin-top:-3px; opacity:.6; }
+.dropdown{ position:absolute; top:calc(100% + 8px); left:0; min-width:230px; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); box-shadow:var(--shadow-lg); padding:8px; opacity:0; visibility:hidden; transform:translateY(6px); transition:all .18s ease; }
+.nav-primary > li:hover .dropdown, .nav-primary > li:focus-within .dropdown{ opacity:1; visibility:visible; transform:translateY(0); }
+.dropdown a{ display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:8px; font-size:.88rem; color:var(--ink); }
+.dropdown a:hover{ background:var(--paper-soft); color:var(--blue); }
+.dropdown .tool-icon{ width:26px; height:26px; border-radius:7px; background:var(--blue-soft); color:var(--blue-dark); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:.7rem; font-weight:700; flex-shrink:0; }
+.header-actions{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.icon-btn{ width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--paper); display:flex; align-items:center; justify-content:center; color:var(--ink); transition:all .15s ease; }
+.icon-btn:hover{ border-color:var(--blue); color:var(--blue); }
+.icon-btn svg{ width:18px; height:18px; }
+.search-box{ position:relative; display:flex; align-items:center; }
+.search-box input{ width:210px; padding:9px 14px 9px 36px; border-radius:var(--r-pill); border:1px solid var(--line); background:var(--paper-soft); font-size:.86rem; color:var(--ink); transition:width .2s ease,border-color .2s ease; }
+.search-box input:focus{ width:270px; border-color:var(--blue); outline:none; }
+.search-box svg{ position:absolute; left:12px; width:15px; height:15px; color:var(--gray-light); pointer-events:none; }
+.search-results{ position:absolute; top:calc(100% + 8px); left:0; right:0; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-md); box-shadow:var(--shadow-lg); max-height:340px; overflow-y:auto; z-index:50; display:none; }
+.search-results.active{ display:block; }
+.search-results .result{ display:block; padding:10px 12px; border-bottom:1px solid var(--line); }
+.search-results .result:last-child{ border-bottom:none; }
+.search-results .result:hover{ background:var(--paper-soft); }
+.search-results .result-tag{ font-family:var(--font-mono); font-size:.66rem; color:var(--blue); text-transform:uppercase; letter-spacing:.06em; }
+.search-empty{ padding:18px; text-align:center; color:var(--gray-light); font-size:.85rem; }
+.mobile-toggle{ display:none; }
+
+.hero{ position:relative; overflow:hidden; padding:76px 0 88px; background:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--line) 40px),var(--paper); }
+.hero-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; }
+.hero-eyebrow{ display:inline-flex; align-items:center; gap:8px; margin-bottom:18px; }
+.hero-eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 4px var(--mint-soft); }
+.hero h1 em{ font-style:normal; color:var(--blue); }
+.hero-sub{ font-size:1.08rem; max-width:46ch; margin-bottom:30px; }
+.hero-cta{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:34px; }
+.hero-trust{ display:flex; gap:26px; flex-wrap:wrap; }
+.hero-trust .stat .num{ font-family:var(--font-mono); font-size:1.5rem; font-weight:600; color:var(--navy); }
+.hero-trust .stat .lbl{ font-size:.78rem; color:var(--gray-light); text-transform:uppercase; letter-spacing:.05em; }
+.hero-demo{ background:var(--navy); border-radius:var(--r-lg); padding:26px; box-shadow:var(--shadow-lg); color:#fff; position:relative; }
+.hero-demo::before{ content:''; position:absolute; inset:0; border-radius:var(--r-lg); background:radial-gradient(circle at 100% 0%,rgba(47,95,246,.35),transparent 60%); pointer-events:none; }
+.hero-demo-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; position:relative; }
+.hero-demo-head .eyebrow{ color:#9DB4FF; }
+.hero-demo-head .badge{ font-family:var(--font-mono); font-size:.7rem; background:rgba(255,255,255,.1); padding:4px 9px; border-radius:var(--r-pill); }
+.hero-demo-figure{ font-family:var(--font-mono); font-size:2.6rem; font-weight:600; letter-spacing:-.01em; margin-bottom:4px; position:relative; }
+.hero-demo-figure .cur{ font-size:1.3rem; opacity:.6; vertical-align:6px; margin-right:2px; }
+.hero-demo-caption{ font-size:.82rem; color:#B7C2E0; margin-bottom:20px; }
+.hero-demo-controls{ display:flex; flex-direction:column; gap:14px; position:relative; }
+.hero-demo-row{ display:flex; justify-content:space-between; font-size:.78rem; color:#B7C2E0; margin-bottom:6px; }
+.hero-demo-row .v{ font-family:var(--font-mono); color:#fff; }
+input[type="range"]{ width:100%; accent-color:var(--blue); }
+.hero-demo-cta{ margin-top:6px; display:flex; }
+
+.section{ padding:68px 0; }
+.section-soft{ background:var(--paper-soft); }
+.section-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:34px; gap:20px; flex-wrap:wrap; }
+.section-head .eyebrow{ display:block; margin-bottom:8px; }
+.section-head h2{ margin:0; }
+.section-link{ font-size:.88rem; font-weight:600; color:var(--blue); display:flex; align-items:center; gap:6px; white-space:nowrap; }
+.section-link:hover{ color:var(--blue-dark); }
+
+.card-grid{ display:grid; gap:26px; }
+.grid-3{ grid-template-columns:repeat(3,1fr); }
+.grid-4{ grid-template-columns:repeat(4,1fr); }
+.grid-2{ grid-template-columns:repeat(2,1fr); }
+.article-card{ background:var(--paper); border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; transition:transform .2s ease,box-shadow .2s ease; display:flex; flex-direction:column; height:100%; }
+.article-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.article-card .thumb{ position:relative; aspect-ratio:16/10; overflow:hidden; background:var(--paper-soft); }
+.article-card .thumb img{ width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
+.article-card:hover .thumb img{ transform:scale(1.06); }
+.card-tag{ position:absolute; top:12px; left:12px; background:rgba(11,30,61,.82); color:#fff; font-family:var(--font-mono); font-size:.66rem; text-transform:uppercase; letter-spacing:.07em; padding:5px 10px; border-radius:var(--r-pill); }
+.article-card .body{ padding:18px 20px 20px; display:flex; flex-direction:column; gap:10px; flex:1; }
+.article-card h3{ margin:0; font-size:1.08rem; line-height:1.35; }
+.article-card h3 a:hover{ color:var(--blue); }
+.article-card .excerpt{ font-size:.88rem; margin:0; flex:1; }
+.meta-row{ display:flex; align-items:center; gap:10px; font-size:.76rem; color:var(--gray-light); font-family:var(--font-mono); flex-wrap:wrap; }
+.meta-row .avatar{ width:22px; height:22px; border-radius:50%; background:var(--blue-soft); color:var(--blue-dark); display:flex; align-items:center; justify-content:center; font-size:.62rem; font-weight:700; font-family:var(--font-body); }
+.article-card.featured{ grid-column:span 2; }
+.article-card.featured .thumb{ aspect-ratio:16/8; }
+.article-card.featured h3{ font-size:1.5rem; }
+
+.cat-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+.cat-card{ padding:22px; border-radius:var(--r-md); border:1px solid var(--line); background:var(--paper); display:flex; flex-direction:column; gap:30px; transition:all .18s ease; }
+.cat-card:hover{ border-color:var(--blue); box-shadow:var(--shadow-md); transform:translateY(-2px); }
+.cat-card .icon{ width:42px; height:42px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; }
+.cat-card .count{ font-size:.78rem; color:var(--gray-light); font-family:var(--font-mono); }
+.cat-card h3{ font-size:1rem; margin:0; }
+
+.tool-card{ padding:26px; border-radius:var(--r-lg); border:1px solid var(--line); background:var(--paper); display:flex; flex-direction:column; gap:14px; transition:all .18s ease; height:100%; }
+.tool-card:hover{ border-color:var(--blue); box-shadow:var(--shadow-lg); transform:translateY(-3px); }
+.tool-card .icon{ width:48px; height:48px; border-radius:12px; background:var(--blue-soft); color:var(--blue-dark); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; font-size:1rem; }
+.tool-card h3{ font-size:1.05rem; margin:0; }
+.tool-card p{ font-size:.88rem; margin:0; flex:1; }
+.tool-card .status{ font-family:var(--font-mono); font-size:.68rem; text-transform:uppercase; letter-spacing:.06em; color:var(--mint); display:flex; align-items:center; gap:6px; }
+.tool-card .status.soon{ color:var(--gold); }
+.tool-card .status .dot{ width:6px; height:6px; border-radius:50%; background:currentColor; }
+
+.newsletter{ background:linear-gradient(135deg,var(--navy),var(--navy-soft)); border-radius:var(--r-lg); padding:52px; display:flex; align-items:center; justify-content:space-between; gap:40px; color:#fff; position:relative; overflow:hidden; }
+.newsletter::after{ content:''; position:absolute; right:-60px; top:-60px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle,rgba(47,95,246,.35),transparent 70%); }
+.newsletter h2{ color:#fff; margin-bottom:8px; }
+.newsletter p{ color:#B7C2E0; margin:0; max-width:40ch; }
+.newsletter-form{ display:flex; gap:10px; flex-shrink:0; position:relative; z-index:1; }
+.newsletter-form input{ padding:13px 18px; border-radius:var(--r-pill); border:none; width:250px; font-size:.9rem; }
+.newsletter-form input:focus{ outline:2px solid var(--blue); }
+
+.site-footer{ background:var(--navy); color:#B7C2E0; padding:60px 0 26px; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:32px; margin-bottom:44px; }
+.footer-grid h4{ color:#fff; font-family:var(--font-body); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; margin:0 0 16px; font-weight:600; }
+.footer-grid li{ margin-bottom:10px; }
+.footer-grid a{ font-size:.87rem; color:#B7C2E0; transition:color .15s ease; }
+.footer-grid a:hover{ color:#fff; }
+.footer-brand p{ color:#8896B8; font-size:.86rem; margin:12px 0 18px; max-width:32ch; }
+.social-row{ display:flex; gap:10px; }
+.social-row a{ width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,.15); display:flex; align-items:center; justify-content:center; }
+.social-row a:hover{ background:var(--blue); border-color:var(--blue); }
+.social-row svg{ width:16px; height:16px; }
+.footer-bottom{ border-top:1px solid rgba(255,255,255,.1); padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:.8rem; color:#8896B8; }
+
+.back-to-top{ position:fixed; bottom:26px; right:26px; width:46px; height:46px; border-radius:50%; background:var(--blue); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-lg); border:none; opacity:0; visibility:hidden; transform:translateY(10px); transition:all .25s ease; z-index:90; }
+.back-to-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+.back-to-top:hover{ background:var(--blue-dark); }
+
+.breadcrumb{ display:flex; align-items:center; gap:8px; font-size:.82rem; color:var(--gray-light); margin-bottom:20px; flex-wrap:wrap; }
+.breadcrumb a:hover{ color:var(--blue); }
+.breadcrumb .sep{ opacity:.5; }
+
+.article-header{ max-width:760px; margin:0 auto 34px; }
+.article-header .cat-pill{ display:inline-block; font-family:var(--font-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--blue); background:var(--blue-soft); padding:6px 12px; border-radius:var(--r-pill); margin-bottom:16px; }
+.article-meta-bar{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; padding-top:18px; border-top:1px solid var(--line); font-size:.86rem; color:var(--gray-light); }
+.article-meta-bar .author{ display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:500; }
+.article-meta-bar .avatar{ width:38px; height:38px; border-radius:50%; background:var(--blue-soft); color:var(--blue-dark); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; }
+.article-featured-img{ max-width:960px; margin:0 auto 44px; border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--shadow-md); }
+.article-featured-img img{ width:100%; }
+.article-layout{ display:grid; grid-template-columns:220px 1fr; gap:56px; max-width:960px; margin:0 auto; align-items:start; }
+.article-toc{ position:sticky; top:calc(var(--header-h) + 24px); }
+.article-toc .eyebrow{ display:block; margin-bottom:12px; }
+.article-toc a{ display:block; font-size:.85rem; padding:7px 0; color:var(--gray); border-left:2px solid var(--line); padding-left:14px; transition:all .15s ease; }
+.article-toc a:hover, .article-toc a.active{ color:var(--blue); border-left-color:var(--blue); }
+.article-body{ font-size:1.05rem; }
+.article-body h2{ margin-top:1.6em; }
+.article-body p{ color:var(--ink); }
+.article-body ul{ margin:0 0 1.2em; padding-left:1.4em; color:var(--ink); }
+.article-body li{ margin-bottom:.5em; line-height:1.7; }
+.article-body blockquote{ margin:1.6em 0; padding:18px 24px; border-left:3px solid var(--blue); background:var(--blue-soft); border-radius:0 var(--r-md) var(--r-md) 0; font-style:normal; color:var(--navy); }
+.callout{ display:flex; gap:14px; padding:18px 20px; border-radius:var(--r-md); background:var(--mint-soft); border:1px solid #CFEEE3; margin:1.6em 0; }
+.callout .icon{ color:var(--mint); flex-shrink:0; }
+.callout p{ margin:0; color:var(--navy); font-size:.92rem; }
+
+.calc-shell{ display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+.calc-panel{ background:var(--paper); border:1px solid var(--line); border-radius:var(--r-lg); padding:30px; box-shadow:var(--shadow-sm); }
+.field{ margin-bottom:20px; }
+.field label{ display:flex; justify-content:space-between; font-size:.86rem; font-weight:600; color:var(--navy); margin-bottom:8px; }
+.field label .val{ font-family:var(--font-mono); color:var(--blue); }
+.field input[type="number"], .field select{ width:100%; padding:11px 14px; border-radius:var(--r-sm); border:1px solid var(--line); font-size:.95rem; font-family:var(--font-mono); color:var(--ink); background:var(--paper); }
+.calc-result{ background:var(--navy); color:#fff; border-radius:var(--r-lg); padding:30px; }
+.calc-result .eyebrow{ color:#9DB4FF; }
+.result-figure{ font-family:var(--font-mono); font-size:2.4rem; font-weight:600; margin:10px 0 4px; }
+.result-figure .cur{ font-size:1.2rem; opacity:.6; margin-right:2px; }
+.result-sub{ font-size:.84rem; color:#B7C2E0; margin-bottom:22px; }
+.result-breakdown{ display:flex; flex-direction:column; gap:12px; border-top:1px solid rgba(255,255,255,.12); padding-top:18px; }
+.result-breakdown .row{ display:flex; justify-content:space-between; font-size:.88rem; }
+.result-breakdown .row .v{ font-family:var(--font-mono); }
+.bar{ height:10px; border-radius:var(--r-pill); background:rgba(255,255,255,.12); overflow:hidden; display:flex; margin:18px 0; }
+.bar span{ height:100%; }
+.disclaimer-box{ font-size:.8rem; color:var(--gray-light); background:var(--paper-soft); border-radius:var(--r-sm); padding:14px 16px; margin-top:20px; }
+
+.page-header{ padding:52px 0 40px; border-bottom:1px solid var(--line); background:var(--paper-soft); }
+.page-header h1{ margin-bottom:10px; }
+.page-header p{ max-width:60ch; }
+.tool-tabs{ display:flex; gap:10px; flex-wrap:wrap; margin:34px 0; }
+.tool-tab{ padding:9px 18px; border-radius:var(--r-pill); border:1px solid var(--line); background:var(--paper); font-size:.86rem; font-weight:600; transition:all .15s ease; }
+.tool-tab.active, .tool-tab:hover{ background:var(--blue); border-color:var(--blue); color:#fff; }
+.calc-block{ display:none; }
+.calc-block.active{ display:block; }
+
+.page{ display:none; }
+.page.active{ display:block; animation:fadeIn .25s ease; }
+@keyframes fadeIn{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:translateY(0);} }
+
+.stack-lg > * + *{ margin-top:20px; }
+
+@media (max-width:980px){
+  .hero-grid{ grid-template-columns:1fr; }
+  .grid-3, .grid-4{ grid-template-columns:repeat(2,1fr); }
+  .article-layout{ grid-template-columns:1fr; }
+  .article-toc{ position:static; margin-bottom:30px; }
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .calc-shell{ grid-template-columns:1fr; }
+}
+@media (max-width:760px){
+  .search-box, .nav-primary{ display:none; }
+  .mobile-toggle{ display:flex; }
+  .grid-3, .grid-4, .grid-2{ grid-template-columns:1fr; }
+  .article-card.featured{ grid-column:span 1; }
+  .newsletter{ flex-direction:column; text-align:center; padding:36px 24px; }
+  .newsletter-form{ width:100%; }
+  .newsletter-form input{ width:100%; flex:1; }
+  .footer-grid{ grid-template-columns:1fr 1fr; gap:26px; }
+  .footer-brand{ grid-column:span 2; }
+  .mobile-nav{ position:fixed; inset:var(--header-h) 0 0 0; background:var(--paper); z-index:99; padding:20px 24px; overflow-y:auto; display:none; }
+  .mobile-nav.open{ display:block; }
+  .mobile-nav a{ display:block; padding:12px 4px; font-size:.98rem; border-bottom:1px solid var(--line); }
+}
+.mobile-nav{ display:none; }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#/home" class="logo" data-route="home"><span class="mark">F</span>Fingrove</a>
+
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li><a href="#/home" data-route="home">Home</a></li>
+        <li><a href="#/article" data-route="article">Articles</a></li>
+        <li>
+          <button class="nav-link">Categories <span class="caret"></span></button>
+          <div class="dropdown">
+            <a href="#/categories" data-route="categories">Budgeting</a>
+            <a href="#/categories" data-route="categories">Saving Money</a>
+            <a href="#/categories" data-route="categories">Investing</a>
+            <a href="#/categories" data-route="categories">Islamic Finance</a>
+            <a href="#/categories" data-route="categories" style="border-top:1px solid var(--line); margin-top:6px; padding-top:12px; font-weight:600; color:var(--blue);">View all categories →</a>
+          </div>
+        </li>
+        <li>
+          <button class="nav-link">Tools <span class="caret"></span></button>
+          <div class="dropdown">
+            <a href="#/tools" data-route="tools" data-tab="emi"><span class="tool-icon">EMI</span>EMI Calculator</a>
+            <a href="#/tools" data-route="tools" data-tab="compound"><span class="tool-icon">%</span>Compound Interest</a>
+            <a href="#/tools" data-route="tools" data-tab="zakat"><span class="tool-icon">Z</span>Zakat Calculator</a>
+            <a href="#/tools" data-route="tools" style="border-top:1px solid var(--line); margin-top:6px; padding-top:12px; font-weight:600; color:var(--blue);">View all tools →</a>
+          </div>
+        </li>
+        <li><a href="#/categories" data-route="categories">Categories</a></li>
+        <li><a href="#/about" data-route="about">About</a></li>
+        <li><a href="#/contact" data-route="contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" id="header-search" placeholder="Search articles, tools..." aria-label="Search">
+        <div class="search-results" id="header-search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="icon-btn mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#/home" data-route="home">Home</a>
+    <a href="#/article" data-route="article">Articles</a>
+    <a href="#/categories" data-route="categories">Categories</a>
+    <a href="#/tools" data-route="tools">Tools</a>
+    <a href="#/about" data-route="about">About</a>
+    <a href="#/contact" data-route="contact">Contact</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ PAGE: HOME ============ -->
+<div class="page" id="page-home">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow"><span class="dot"></span><span class="eyebrow">Trusted by 240,000+ readers monthly</span></div>
+        <h1>Money advice that respects <em>your intelligence.</em></h1>
+        <p class="hero-sub">Straight-talking guides on budgeting, saving, investing, banking, and Islamic finance — written to help you decide, not just to fill a page. No jargon left unexplained.</p>
+        <div class="hero-cta">
+          <a href="#/article" data-route="article" class="btn btn-primary">Start Reading</a>
+          <a href="#/tools" data-route="tools" class="btn btn-outline">Explore Free Tools</a>
+        </div>
+        <div class="hero-trust">
+          <div class="stat"><div class="num numeral">480+</div><div class="lbl">Guides Published</div></div>
+          <div class="stat"><div class="num numeral">10</div><div class="lbl">Free Calculators</div></div>
+          <div class="stat"><div class="num numeral">13</div><div class="lbl">Categories</div></div>
+        </div>
+      </div>
+
+      <div class="hero-demo">
+        <div class="hero-demo-head"><span class="eyebrow">Live Preview</span><span class="badge">Compound Interest</span></div>
+        <div class="hero-demo-figure"><span class="cur">$</span><span id="demo-figure">0</span></div>
+        <p class="hero-demo-caption">Projected balance after <span data-echo="years">15</span> years, starting from $<span data-echo="principal">5,000</span> with $50/mo added</p>
+        <div class="hero-demo-controls">
+          <div><div class="hero-demo-row"><span>Starting amount</span><span class="v">$<span data-echo="principal">5,000</span></span></div><input type="range" id="demo-principal" min="500" max="50000" step="500" value="5000"></div>
+          <div><div class="hero-demo-row"><span>Annual return</span><span class="v"><span data-echo="rate">7</span>%</span></div><input type="range" id="demo-rate" min="1" max="15" step="0.5" value="7"></div>
+          <div><div class="hero-demo-row"><span>Time horizon</span><span class="v"><span data-echo="years">15</span> yrs</span></div><input type="range" id="demo-years" min="1" max="40" step="1" value="15"></div>
+        </div>
+        <div class="hero-demo-cta"><a href="#/tools" data-route="tools" data-tab="compound" class="btn btn-ghost btn-sm btn-block">Open Full Calculator →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Editor's Picks</span><h2>Featured Articles</h2></div></div>
+      <div class="card-grid grid-3">
+        <article class="article-card featured">
+          <a href="#/article" data-route="article" class="thumb"><span class="card-tag">Investing</span>
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1200&auto=format&fit=crop" alt="Coins stacked in increasing height representing compound growth over time" loading="lazy"></a>
+          <div class="body">
+            <h3><a href="#/article" data-route="article">Understanding Compound Interest: The Eighth Wonder of the World</a></h3>
+            <p class="excerpt">Why small, consistent contributions beat large, late ones — and the exact formula your bank isn't showing you.</p>
+            <div class="meta-row"><span class="avatar">SR</span><span>Sarah Reyes</span><span>·</span><span>7 min read</span></div>
+          </div>
+        </article>
+        <article class="article-card">
+          <a href="#/article" data-route="article" class="thumb"><span class="card-tag">Islamic Finance</span>
+            <img src="https://images.unsplash.com/photo-1616763355603-9755a640a287?q=80&w=800&auto=format&fit=crop" alt="Calculator and notebook used for calculating Zakat obligations" loading="lazy"></a>
+          <div class="body">
+            <h3><a href="#/article" data-route="article">Zakat on Savings: A Practical Calculation Guide</a></h3>
+            <p class="excerpt">A step-by-step walkthrough of nisab thresholds and eligible assets.</p>
+            <div class="meta-row"><span class="avatar">AH</span><span>Amina Haque</span><span>·</span><span>5 min</span></div>
+          </div>
+        </article>
+        <article class="article-card">
+          <a href="#/article" data-route="article" class="thumb"><span class="card-tag">Budgeting</span>
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=800&auto=format&fit=crop" alt="Person planning a monthly budget with notebook and laptop" loading="lazy"></a>
+          <div class="body">
+            <h3><a href="#/article" data-route="article">How to Build a Zero-Based Monthly Budget</a></h3>
+            <p class="excerpt">Give every dollar a job before the month starts.</p>
+            <div class="meta-row"><span class="avatar">DK</span><span>David Kim</span><span>·</span><span>6 min</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Explore by Topic</span><h2>Categories</h2></div>
+        <a href="#/categories" data-route="categories" class="section-link">View all →</a></div>
+      <div class="cat-grid">
+        <a class="cat-card" href="#/categories" data-route="categories"><div class="icon" style="background:var(--blue-soft); color:var(--blue-dark);">B</div><h3>Budgeting</h3><span class="count">62 articles</span></a>
+        <a class="cat-card" href="#/categories" data-route="categories"><div class="icon" style="background:var(--mint-soft); color:var(--mint);">S</div><h3>Saving Money</h3><span class="count">48 articles</span></a>
+        <a class="cat-card" href="#/categories" data-route="categories"><div class="icon" style="background:var(--blue-soft); color:var(--blue-dark);">I</div><h3>Investing</h3><span class="count">71 articles</span></a>
+        <a class="cat-card" href="#/categories" data-route="categories"><div class="icon" style="background:var(--gold-soft); color:var(--gold);">Isl</div><h3>Islamic Finance</h3><span class="count">40 articles</span></a>
+        <a class="cat-card" href="#/categories" data-route="categories"><div class="icon" style="background:var(--blue-soft); color:var(--blue-dark);">Bk</div><h3>Banking</h3><span class="count">34 articles</span></a>
+        <a class="cat-card" href="#/categories" data-route="categories"><div class="icon" style="background:var(--mint-soft); color:var(--mint);">FP</div><h3>Financial Planning</h3><span class="count">36 articles</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Do the Math</span><h2>Featured Tools</h2></div>
+        <a href="#/tools" data-route="tools" class="section-link">View all 10 tools →</a></div>
+      <div class="card-grid grid-4">
+        <a class="tool-card" href="#/tools" data-route="tools" data-tab="emi"><div class="icon">EMI</div><h3>EMI Calculator</h3><p>Work out your monthly loan installment in seconds.</p><span class="status"><span class="dot"></span>Live</span></a>
+        <a class="tool-card" href="#/tools" data-route="tools" data-tab="compound"><div class="icon">%</div><h3>Compound Interest</h3><p>See how your money grows with regular contributions.</p><span class="status"><span class="dot"></span>Live</span></a>
+        <a class="tool-card" href="#/tools" data-route="tools" data-tab="zakat"><div class="icon">Z</div><h3>Zakat Calculator</h3><p>Calculate your annual Zakat based on eligible assets.</p><span class="status"><span class="dot"></span>Live</span></a>
+        <a class="tool-card" href="#/tools" data-route="tools"><div class="icon">B</div><h3>Budget Planner</h3><p>Allocate income across needs, wants, and savings.</p><span class="status soon"><span class="dot"></span>Coming Soon</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="newsletter">
+        <div><h2>Get one useful money idea, weekly.</h2><p>No spam, no hype — just the guides and tools worth your five minutes.</p></div>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" required placeholder="you@example.com" aria-label="Email address">
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: ARTICLE ============ -->
+<div class="page" id="page-article">
+  <div class="container" style="padding-top:32px;">
+    <nav class="breadcrumb"><a href="#/home" data-route="home">Home</a><span class="sep">/</span><a href="#/categories" data-route="categories">Investing</a><span class="sep">/</span><span>Understanding Compound Interest</span></nav>
+    <div class="article-header">
+      <span class="cat-pill">Investing</span>
+      <h1>Understanding Compound Interest: The Eighth Wonder of the World</h1>
+      <p style="font-size:1.1rem; color:var(--gray);">Why small, consistent contributions beat large, late ones — and the exact formula your bank isn't showing you.</p>
+      <div class="article-meta-bar">
+        <div class="author"><span class="avatar">SR</span>Sarah Reyes</div><span>·</span><span>7 min read</span>
+      </div>
+    </div>
+    <div class="article-featured-img"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1400&auto=format&fit=crop" alt="Stacks of coins increasing in height, illustrating compound growth over time"></div>
+    <div class="article-layout">
+      <aside class="article-toc">
+        <span class="eyebrow">On this page</span>
+        <a href="#what-is-it">What Compound Interest Is</a>
+        <a href="#formula">The Formula, Explained</a>
+        <a href="#example">A Worked Example</a>
+        <a href="#faq">Frequently Asked Questions</a>
+      </aside>
+      <article class="article-body">
+        <h2 id="what-is-it">What Compound Interest Is</h2>
+        <p>Compound interest is interest calculated on both the money you originally put in and the interest that money has already earned. That second part is the whole trick: your gains start generating their own gains, so growth accelerates the longer you leave money in place.</p>
+        <p>Contrast that with simple interest, which only ever pays out on the original principal. Over a few months the difference is small. Over twenty years, it's the difference between a modest cushion and genuine financial independence.</p>
+        <div class="callout">
+          <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+          <p>Rule of thumb: at 7% annual growth, money roughly doubles every 10 years (the "Rule of 72": 72 ÷ rate = years to double).</p>
+        </div>
+        <h2 id="formula">The Formula, Explained</h2>
+        <p>The standard compound interest formula is:</p>
+        <blockquote>A = P (1 + r/n)<sup>nt</sup></blockquote>
+        <ul>
+          <li><strong>A</strong> — the final amount, principal plus interest</li>
+          <li><strong>P</strong> — your starting principal</li>
+          <li><strong>r</strong> — the annual interest rate, as a decimal</li>
+          <li><strong>n</strong> — how many times per year interest compounds</li>
+          <li><strong>t</strong> — the number of years invested</li>
+        </ul>
+        <h2 id="example">A Worked Example</h2>
+        <p>Say you invest $5,000 at a 7% annual return, compounded monthly, for 20 years, with no further contributions. That grows to roughly $20,200 — over four times its starting value without adding another dollar.</p>
+        <p>Add a modest $100 monthly contribution to that same scenario and the ending balance climbs past $72,000. Contributions total only $24,000 over 20 years — the rest is growth compounding on growth.</p>
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <h3>What is the compound interest formula?</h3>
+        <p>A = P(1 + r/n)<sup>nt</sup>, where P is principal, r is the annual rate, n is compounding frequency per year, and t is time in years.</p>
+        <h3>Why does starting early matter more than contributing more?</h3>
+        <p>Because each year of growth compounds on all prior growth, time in the market has an exponential rather than linear effect on your final balance.</p>
+        <p>Want to see this play out with your own numbers? <a href="#/tools" data-route="tools" data-tab="compound" style="color:var(--blue);">Try the compound interest calculator →</a></p>
+      </article>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE: CATEGORIES ============ -->
+<div class="page" id="page-categories">
+  <div class="page-header">
+    <div class="container">
+      <nav class="breadcrumb"><a href="#/home" data-route="home">Home</a><span class="sep">/</span><span>Categories</span></nav>
+      <h1>Browse by Category</h1>
+      <p>Thirteen topics covering everything from everyday budgeting to Islamic finance and cryptocurrency.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="cat-grid">
+        <div class="cat-card"><div class="icon" style="background:var(--blue-soft); color:var(--blue-dark);">B</div><h3>Budgeting</h3><span class="count">62 articles</span></div>
+        <div class="cat-card"><div class="icon" style="background:var(--mint-soft); color:var(--mint);">S</div><h3>Saving Money</h3><span class="count">48 articles</span></div>
+        <div class="cat-card"><div class="icon" style="background:var(--blue-soft); color:var(--blue-dark);">I</div><h3>Investing</h3><span class="count">71 articles</span></div>
+        <div class="cat-card"><div class="icon" style="background:var(--gold-soft); color:var(--gold);">Bk</div><h3>Banking</h3><span class="count">34 articles</span></div>
+        <div class="cat-card"><div class="icon" style="background:var(--blue-soft); color:var(--blue-dark);">C</div><h3>Credit Cards</h3><span class="count">29 articles</span></div>
+        <div class="cat-card"><div class="icon" style="background:var(--mint-soft); color:var(--mint);">In</div><h3>Insurance</h3><span class="count">22 articles</span></div>
+        <div class="cat-card"><div class="icon" style="background:var(--gold-soft); color:var(--gold);">L</div><h3>Loans</h3><span class="count">31 articles</span></div>
+        <div class="cat-card"><div class="icon" style="background:var(--blue-soft); color:var(--blue-dark);">T</div><h3>Taxes</h3><span class="count">27 articles</span></div>
+        <div class="cat-card"><div class="icon" style="background:var(--mint-soft); color:var(--mint);">Bs</div><h3>Business</h3><span class="count">19 articles</span></div>
+        <div class="cat-card"><div class="icon" style="background:var(--gold-soft); color:var(--gold);">Cr</div><h3>Cryptocurrency</h3><span class="count">15 articles</span></div>
+        <div class="cat-card"><div class="icon" style="background:var(--blue-soft); color:var(--blue-dark);">Isl</div><h3>Islamic Finance</h3><span class="count">40 articles</span></div>
+        <div class="cat-card"><div class="icon" style="background:var(--mint-soft); color:var(--mint);">FP</div><h3>Financial Planning</h3><span class="count">36 articles</span></div>
+      </div>
+      <p style="margin-top:30px; font-size:.9rem;">This is a single-file demo build, so category pages show counts only rather than per-category article lists. Ask me to expand any category into a full filtered article grid.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: TOOLS ============ -->
+<div class="page" id="page-tools">
+  <div class="page-header">
+    <div class="container">
+      <nav class="breadcrumb"><a href="#/home" data-route="home">Home</a><span class="sep">/</span><span>Tools</span></nav>
+      <h1>Free Financial Calculators</h1>
+      <p>Three live tools below calculate instantly in your browser — nothing is sent to a server. Seven more (Loan, Savings, Budget Planner, Tax, Retirement, Currency, Inflation) are on the roadmap.</p>
+      <div class="tool-tabs">
+        <button class="tool-tab active" data-tab-btn="emi">EMI Calculator</button>
+        <button class="tool-tab" data-tab-btn="compound">Compound Interest</button>
+        <button class="tool-tab" data-tab-btn="zakat">Zakat Calculator</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- EMI -->
+      <div class="calc-block active" id="calc-emi">
+        <div class="calc-shell">
+          <div class="calc-panel">
+            <div class="field"><label>Loan Amount <span class="val" id="emi-amount-val">$300,000</span></label><input type="range" id="emi-amount" min="1000" max="1000000" step="1000" value="300000"></div>
+            <div class="field"><label>Annual Interest Rate <span class="val" id="emi-rate-val">7.5%</span></label><input type="range" id="emi-rate" min="0.5" max="20" step="0.1" value="7.5"></div>
+            <div class="field"><label>Loan Tenure (years) <span class="val" id="emi-years-val">20</span></label><input type="range" id="emi-years" min="1" max="35" step="1" value="20"></div>
+            <div class="disclaimer-box">Estimate for educational purposes; excludes taxes, insurance, and lender fees.</div>
+          </div>
+          <div class="calc-result">
+            <span class="eyebrow">Monthly Installment</span>
+            <div class="result-figure"><span class="cur">$</span><span id="emi-monthly">0</span></div>
+            <p class="result-sub">Fixed payment due every month for the full tenure</p>
+            <div class="bar"><span id="emi-bar-principal" style="background:var(--blue);"></span><span id="emi-bar-interest" style="background:#B7C2E0;"></span></div>
+            <div class="result-breakdown">
+              <div class="row"><span>Principal</span><span class="v" id="emi-principal">$0</span></div>
+              <div class="row"><span>Total Interest</span><span class="v" id="emi-interest">$0</span></div>
+              <div class="row"><span>Total Payment</span><span class="v" id="emi-total">$0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compound Interest -->
+      <div class="calc-block" id="calc-compound">
+        <div class="calc-shell">
+          <div class="calc-panel">
+            <div class="field"><label>Starting Principal <span class="val" id="ci-principal-val">$5,000</span></label><input type="range" id="ci-principal" min="0" max="100000" step="500" value="5000"></div>
+            <div class="field"><label>Monthly Contribution <span class="val" id="ci-monthly-val">$100</span></label><input type="range" id="ci-monthly" min="0" max="2000" step="10" value="100"></div>
+            <div class="field"><label>Annual Return <span class="val" id="ci-rate-val">7%</span></label><input type="range" id="ci-rate" min="0" max="15" step="0.1" value="7"></div>
+            <div class="field"><label>Years Invested <span class="val" id="ci-years-val">20</span></label><input type="range" id="ci-years" min="1" max="50" step="1" value="20"></div>
+            <div class="disclaimer-box">Assumes monthly compounding and consistent contributions. Returns are not guaranteed.</div>
+          </div>
+          <div class="calc-result">
+            <span class="eyebrow">Projected Balance</span>
+            <div class="result-figure"><span class="cur">$</span><span id="ci-final">0</span></div>
+            <p class="result-sub">After <span id="ci-years-echo">20</span> years of growth</p>
+            <div class="bar"><span id="ci-bar-contrib" style="background:var(--blue);"></span><span id="ci-bar-growth" style="background:var(--mint);"></span></div>
+            <div class="result-breakdown">
+              <div class="row"><span>Total Contributed</span><span class="v" id="ci-contributed">$0</span></div>
+              <div class="row"><span>Total Growth</span><span class="v" id="ci-growth">$0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zakat -->
+      <div class="calc-block" id="calc-zakat">
+        <div class="calc-shell">
+          <div class="calc-panel">
+            <div class="field"><label>Cash & Bank Balances</label><input type="number" id="zk-cash" value="8000" min="0"></div>
+            <div class="field"><label>Gold & Silver (market value)</label><input type="number" id="zk-gold" value="2000" min="0"></div>
+            <div class="field"><label>Investments & Business Stock</label><input type="number" id="zk-invest" value="3000" min="0"></div>
+            <div class="field"><label>Outstanding Debts Owed by You</label><input type="number" id="zk-debts" value="500" min="0"></div>
+            <div class="field"><label>Current Nisab Threshold (est.)</label><input type="number" id="zk-nisab" value="5100" min="0"></div>
+            <div class="disclaimer-box">Nisab is typically based on 85g of gold or 595g of silver and changes with market prices. Confirm the current figure with a trusted local source.</div>
+          </div>
+          <div class="calc-result">
+            <span class="eyebrow">Zakat Due (2.5%)</span>
+            <div class="result-figure"><span class="cur">$</span><span id="zk-due">0</span></div>
+            <p class="result-sub" id="zk-status">Calculating eligibility…</p>
+            <div class="result-breakdown">
+              <div class="row"><span>Total Zakatable Assets</span><span class="v" id="zk-assets">$0</span></div>
+              <div class="row"><span>Less: Debts</span><span class="v" id="zk-debts-echo">$0</span></div>
+              <div class="row"><span>Net Zakatable Wealth</span><span class="v" id="zk-net">$0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid grid-4" style="margin-top:56px;">
+        <div class="tool-card"><div class="icon">$</div><h3>Loan Calculator</h3><p>Total interest and payoff schedule.</p><span class="status soon"><span class="dot"></span>Coming Soon</span></div>
+        <div class="tool-card"><div class="icon">+</div><h3>Savings Calculator</h3><p>Time to reach a savings goal.</p><span class="status soon"><span class="dot"></span>Coming Soon</span></div>
+        <div class="tool-card"><div class="icon">B</div><h3>Budget Planner</h3><p>Needs / wants / savings split.</p><span class="status soon"><span class="dot"></span>Coming Soon</span></div>
+        <div class="tool-card"><div class="icon">T</div><h3>Tax Calculator</h3><p>Estimated take-home pay.</p><span class="status soon"><span class="dot"></span>Coming Soon</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: ABOUT ============ -->
+<div class="page" id="page-about">
+  <div class="page-header">
+    <div class="container">
+      <nav class="breadcrumb"><a href="#/home" data-route="home">Home</a><span class="sep">/</span><span>About</span></nav>
+      <h1>Financial clarity, without the sales pitch.</h1>
+      <p>Fingrove exists because most financial content is written to sell a product, not to help you decide.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container" style="max-width:720px;">
+      <div class="stack-lg">
+        <div><h2>What we cover</h2><p>Budgeting, saving, investing, banking, credit, insurance, loans, taxes, business finance, cryptocurrency, and Islamic finance — thirteen categories, each maintained by writers with direct experience in the subject.</p></div>
+        <div><h2>How we work</h2><p>Every guide is reviewed for accuracy before publishing and revisited when rules, rates, or thresholds change.</p></div>
+        <div class="callout">
+          <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+          <p>Fingrove content is educational. It isn't personalized financial, tax, or legal advice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: CONTACT ============ -->
+<div class="page" id="page-contact">
+  <div class="page-header">
+    <div class="container">
+      <nav class="breadcrumb"><a href="#/home" data-route="home">Home</a><span class="sep">/</span><span>Contact</span></nav>
+      <h1>Get in touch</h1>
+      <p>Questions, corrections, partnership inquiries, or feedback on a guide — we read everything that comes through.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container" style="max-width:600px;">
+      <form class="calc-panel stack-lg" id="contact-form">
+        <div class="field"><label for="c-name">Name</label><input type="text" id="c-name" required placeholder="Your name" style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid var(--line); font-family:inherit;"></div>
+        <div class="field"><label for="c-email">Email</label><input type="text" id="c-email" required placeholder="you@example.com" style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid var(--line); font-family:inherit;"></div>
+        <div class="field"><label for="c-message">Message</label><textarea id="c-message" required rows="5" placeholder="How can we help?" style="width:100%; padding:11px 14px; border-radius:8px; border:1px solid var(--line); font-family:inherit; resize:vertical;"></textarea></div>
+        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<!-- ============ FOOTER (persists across pages) ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#/home" data-route="home" class="logo" style="color:#fff;"><span class="mark">F</span>Fingrove</a>
+        <p>Clear, practical financial education — budgeting, saving, investing, banking, and Islamic finance — plus free calculators.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.9c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.7A11.6 11.6 0 0 1 3.4 4.6a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5v.1c0 2 1.4 3.6 3.3 4a4.1 4.1 0 0 1-1.9.1c.5 1.7 2.1 2.9 4 2.9A8.2 8.2 0 0 1 2 18.6a11.6 11.6 0 0 0 6.3 1.8c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.1z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.7h2.6l.4-3h-3v-1.9c0-.9.2-1.5 1.5-1.5h1.6V4.2C15.9 4.1 15 4 14 4c-2.4 0-4 1.5-4 4.2v2.1H7.4v3H10V21h3.5z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.4H3.6V20h3.3V8.4zM5.3 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 20h-3.3v-6.1c0-1.5-.5-2.5-1.8-2.5-1 0-1.6.7-1.9 1.3-.1.2-.1.5-.1.9V20h-3.3s.1-10.7 0-11.6h3.3v1.6c.4-.7 1.2-1.7 3-1.7 2.2 0 3.9 1.5 3.9 4.5V20z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Categories</h4><ul>
+        <li><a href="#/categories" data-route="categories">Budgeting</a></li>
+        <li><a href="#/categories" data-route="categories">Investing</a></li>
+        <li><a href="#/categories" data-route="categories">Islamic Finance</a></li>
+      </ul></div>
+      <div><h4>Tools</h4><ul>
+        <li><a href="#/tools" data-route="tools" data-tab="emi">EMI Calculator</a></li>
+        <li><a href="#/tools" data-route="tools" data-tab="zakat">Zakat Calculator</a></li>
+        <li><a href="#/tools" data-route="tools">View All Tools</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="#/about" data-route="about">About Us</a></li>
+        <li><a href="#/contact" data-route="contact">Contact</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Disclaimer</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fingrove. All rights reserved.</span>
+      <span>Financial content is educational and not personalized financial advice.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- Router (hash-based, single file, no reload) ---------------- */
+  const routes = ["home","article","categories","tools","about","contact"];
+  function navigate(route, tab){
+    if (!routes.includes(route)) route = "home";
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page-" + route).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    document.getElementById("mobile-nav").classList.remove("open");
+    if (route === "tools" && tab) activateTab(tab);
+  }
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("[data-route]");
+    if (link) {
+      e.preventDefault();
+      const route = link.getAttribute("data-route");
+      const tab = link.getAttribute("data-tab");
+      window.location.hash = "/" + route;
+      navigate(route, tab);
+    }
+  });
+  window.addEventListener("hashchange", () => {
+    const route = (window.location.hash || "#/home").replace("#/", "");
+    navigate(route);
+  });
+  navigate((window.location.hash || "#/home").replace("#/", ""));
+
+  /* ---------------- Theme toggle ---------------- */
+  const THEME_KEY = "fingrove-theme";
+  function applyTheme(t){ document.documentElement.setAttribute("data-theme", t); }
+  function initTheme(){
+    const saved = localStorage.getItem ? localStorage.getItem(THEME_KEY) : null;
+    applyTheme(saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  }
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    const next = cur === "dark" ? "light" : "dark";
+    try { localStorage.setItem(THEME_KEY, next); } catch(e){}
+    applyTheme(next);
+  });
+  try { initTheme(); } catch(e){ applyTheme("light"); }
+
+  /* ---------------- Mobile nav ---------------- */
+  document.getElementById("mobile-toggle").addEventListener("click", (e) => {
+    const nav = document.getElementById("mobile-nav");
+    const open = nav.classList.toggle("open");
+    e.currentTarget.setAttribute("aria-expanded", open);
+  });
+
+  /* ---------------- Back to top ---------------- */
+  const backBtn = document.getElementById("back-to-top");
+  window.addEventListener("scroll", () => backBtn.classList.toggle("show", window.scrollY > 480));
+  backBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  /* ---------------- Search ---------------- */
+  const SEARCH_INDEX = [
+    { title: "Understanding Compound Interest: The Eighth Wonder", tag: "Investing", route: "article" },
+    { title: "Zakat on Savings: A Practical Calculation Guide", tag: "Islamic Finance", route: "article" },
+    { title: "How to Build a Zero-Based Monthly Budget", tag: "Budgeting", route: "article" },
+    { title: "EMI Calculator", tag: "Tools", route: "tools" },
+    { title: "Compound Interest Calculator", tag: "Tools", route: "tools" },
+    { title: "Zakat Calculator", tag: "Tools", route: "tools" },
+    { title: "Browse All Categories", tag: "Categories", route: "categories" },
+  ];
+  const searchInput = document.getElementById("header-search");
+  const searchResults = document.getElementById("header-search-results");
+  function renderSearch(q){
+    q = q.trim().toLowerCase();
+    if (!q) { searchResults.classList.remove("active"); searchResults.innerHTML = ""; return; }
+    const matches = SEARCH_INDEX.filter(i => i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q)).slice(0,6);
+    searchResults.innerHTML = matches.length
+      ? matches.map(m => `<a class="result" href="#/${m.route}" data-route="${m.route}"><div class="result-tag">${m.tag}</div><div>${m.title}</div></a>`).join("")
+      : `<div class="search-empty">No results for "${q}"</div>`;
+    searchResults.classList.add("active");
+  }
+  searchInput.addEventListener("input", e => renderSearch(e.target.value));
+  document.addEventListener("click", e => { if (!e.target.closest(".search-box")) searchResults.classList.remove("active"); });
+
+  /* ---------------- Newsletter + contact placeholder submit ---------------- */
+  ["newsletter-form","contact-form"].forEach(id => {
+    const form = document.getElementById(id);
+    if (!form) return;
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const btn = form.querySelector("button");
+      const original = btn.textContent;
+      btn.textContent = id === "newsletter-form" ? "Subscribed ✓" : "Message Sent ✓";
+      btn.disabled = true;
+      setTimeout(() => { btn.textContent = original; btn.disabled = false; form.reset(); }, 2200);
+    });
+  });
+
+  /* ---------------- Hero live demo ---------------- */
+  const dp = document.getElementById("demo-principal"), dr = document.getElementById("demo-rate"), dy = document.getElementById("demo-years"), df = document.getElementById("demo-figure");
+  const fmt = n => Math.round(n).toLocaleString("en-US");
+  function computeDemo(){
+    const p = parseFloat(dp.value)||0, r = (parseFloat(dr.value)||0)/100, y = parseFloat(dy.value)||0;
+    let bal = p;
+    for (let i=0; i<y*12; i++){ bal = bal*(1+r/12) + 50; }
+    df.textContent = fmt(bal);
+    document.querySelectorAll('[data-echo="rate"]').forEach(el => el.textContent = dr.value);
+    document.querySelectorAll('[data-echo="years"]').forEach(el => el.textContent = dy.value);
+    document.querySelectorAll('[data-echo="principal"]').forEach(el => el.textContent = fmt(p));
+  }
+  [dp,dr,dy].forEach(el => el.addEventListener("input", computeDemo));
+  computeDemo();
+
+  /* ---------------- Tools: tab switching ---------------- */
+  function activateTab(tab){
+    document.querySelectorAll(".tool-tab").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab-btn") === tab));
+    document.querySelectorAll(".calc-block").forEach(b => b.classList.toggle("active", b.id === "calc-" + tab));
+  }
+  document.querySelectorAll("[data-tab-btn]").forEach(btn => {
+    btn.addEventListener("click", () => activateTab(btn.getAttribute("data-tab-btn")));
+  });
+
+  /* ---------------- EMI calculator ---------------- */
+  (function(){
+    const amount = document.getElementById('emi-amount'), rate = document.getElementById('emi-rate'), years = document.getElementById('emi-years');
+    function calc(){
+      const P = parseFloat(amount.value), r = parseFloat(rate.value)/100/12, n = parseFloat(years.value)*12;
+      const emi = r === 0 ? P/n : (P * r * Math.pow(1+r,n)) / (Math.pow(1+r,n)-1);
+      const total = emi*n, interest = total - P;
+      document.getElementById('emi-amount-val').textContent = '$'+fmt(P);
+      document.getElementById('emi-rate-val').textContent = rate.value+'%';
+      document.getElementById('emi-years-val').textContent = years.value;
+      document.getElementById('emi-monthly').textContent = fmt(emi);
+      document.getElementById('emi-principal').textContent = '$'+fmt(P);
+      document.getElementById('emi-interest').textContent = '$'+fmt(interest);
+      document.getElementById('emi-total').textContent = '$'+fmt(total);
+      const pPct = Math.max(4, (P/total)*100);
+      document.getElementById('emi-bar-principal').style.width = pPct+'%';
+      document.getElementById('emi-bar-interest').style.width = (100-pPct)+'%';
+    }
+    [amount, rate, years].forEach(el => el.addEventListener('input', calc));
+    calc();
+  })();
+
+  /* ---------------- Compound interest calculator ---------------- */
+  (function(){
+    const principal = document.getElementById('ci-principal'), monthly = document.getElementById('ci-monthly'), rate = document.getElementById('ci-rate'), years = document.getElementById('ci-years');
+    function calc(){
+      const P = parseFloat(principal.value), M = parseFloat(monthly.value), r = parseFloat(rate.value)/100/12, n = parseFloat(years.value)*12;
+      let bal = P;
+      for (let i=0;i<n;i++){ bal = bal*(1+r) + M; }
+      const contributed = P + M*n, growth = bal - contributed;
+      document.getElementById('ci-principal-val').textContent = '$'+fmt(P);
+      document.getElementById('ci-monthly-val').textContent = '$'+fmt(M);
+      document.getElementById('ci-rate-val').textContent = rate.value+'%';
+      document.getElementById('ci-years-val').textContent = years.value;
+      document.getElementById('ci-years-echo').textContent = years.value;
+      document.getElementById('ci-final').textContent = fmt(bal);
+      document.getElementById('ci-contributed').textContent = '$'+fmt(contributed);
+      document.getElementById('ci-growth').textContent = '$'+fmt(growth);
+      const cPct = Math.max(4, (contributed/bal)*100);
+      document.getElementById('ci-bar-contrib').style.width = cPct+'%';
+      document.getElementById('ci-bar-growth').style.width = (100-cPct)+'%';
+    }
+    [principal, monthly, rate, years].forEach(el => el.addEventListener('input', calc));
+    calc();
+  })();
+
+  /* ---------------- Zakat calculator ---------------- */
+  (function(){
+    const ids = ['zk-cash','zk-gold','zk-invest','zk-debts','zk-nisab'];
+    const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+    function calc(){
+      const cash = parseFloat(els['zk-cash'].value)||0, gold = parseFloat(els['zk-gold'].value)||0, invest = parseFloat(els['zk-invest'].value)||0;
+      const debts = parseFloat(els['zk-debts'].value)||0, nisab = parseFloat(els['zk-nisab'].value)||0;
+      const assets = cash + gold + invest, net = Math.max(0, assets - debts);
+      const eligible = net >= nisab, due = eligible ? net * 0.025 : 0;
+      document.getElementById('zk-due').textContent = fmt(due);
+      document.getElementById('zk-assets').textContent = '$'+fmt(assets);
+      document.getElementById('zk-debts-echo').textContent = '$'+fmt(debts);
+      document.getElementById('zk-net').textContent = '$'+fmt(net);
+      document.getElementById('zk-status').textContent = eligible ? 'Your net wealth is above nisab — Zakat is due' : 'Your net wealth is below nisab — no Zakat is due this year';
+    }
+    ids.forEach(id => els[id].addEventListener('input', calc));
+    calc();
+  })();
+
+})();
+</script>
+</body>
+</html>
